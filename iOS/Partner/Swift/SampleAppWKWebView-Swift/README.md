@@ -3,7 +3,7 @@
 ## Setup
 
 - The minimum requirements for the SDK are:
-    - iOS 13.0 and higher
+    - iOS 15.0 and higher
     - Internet connection
 - The following architectures are supported in the SDK:
     - armv7 and arm64 for devices
@@ -17,16 +17,8 @@
 
 Add dependency to Package.swift into dependencies section
 ```Swift
-.package(url: "https://github.com/mk-it-admin/Minkasu2FA_Pod.git", .upToNextMajor(from: "5.1.0")),
+.package(url: "https://github.com/mk-it-admin/Minkasu2FA_Pod.git", .upToNextMajor(from: "5.2.0")),
 ```
-#### Using Cocoapods (will be deprecated on 2 Dec, 2026)
-
-1. Navigate to iOS Xcode project directory in Terminal
-2. Run ```pod init``` to  create a Podfile.
-3. Add ```pod 'Minkasu2FA'``` to your Podfile.
-4. Run ```pod install``` in Terminal.
-5. Close the Xcode project window if open, and open the Project Workspace.
-
 #### Manual way
 
 Please ask Minkasu for Minkasu2FA SDK
@@ -223,6 +215,7 @@ Please make sure the merchant_customer_id is a unique id associated with the cur
 ## Revision History
 | **Version**     | **Date**            | **Summary of Change**                                                                                                                                                                                                                                                                                                                               | **Prepared By**                            | **Approved By**                       |
 |:-----------:    |-----------------    |-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------    |----------------------------------------    |-----------------------------------    |
+|  <br>5.2.0      |  <br>22 Dec 2026    | <br>• No Changes                                   | <br>Habibur <br>Rahuman<br>[Tech Lead]     | <br>Naveen<br>Doraiswamy<br>[CTO]     |
 |  <br>5.1.2      |  <br>3 Aug 2026    | <br>• No Changes                                   | <br>Habibur <br>Rahuman<br>[Tech Lead]     | <br>Naveen<br>Doraiswamy<br>[CTO]     |
 |  <br>5.1.1      |  <br>26 Jun 2026    | <br>• No Changes                                   | <br>Habibur <br>Rahuman<br>[Tech Lead]     | <br>Naveen<br>Doraiswamy<br>[CTO]     |
 |  <br>5.1.0      |  <br>24 Feb 2026    | <br>• Updated error codes for infoType RESULT in Minkasu2faCallbackInfo class.                  | <br>Habibur <br>Rahuman<br>[Tech Lead]     | <br>Naveen<br>Doraiswamy<br>[CTO]     |

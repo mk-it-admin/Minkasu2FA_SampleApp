@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		02744AA6DDC86F0EEC72A634 /* Pods_SampleAppWKWebView_Swift.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DF239D9B722289E7DA4EB4F /* Pods_SampleAppWKWebView_Swift.framework */; };
 		033D074021AF768D0033200E /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 033D073F21AF768D0033200E /* AppDelegate.swift */; };
 		033D074221AF768D0033200E /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 033D074121AF768D0033200E /* ViewController.swift */; };
 		033D074521AF768D0033200E /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 033D074321AF768D0033200E /* Main.storyboard */; };
@@ -26,9 +25,6 @@
 		033D074C21AF768E0033200E /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		033D074E21AF768E0033200E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		033D075421AF76E80033200E /* SampleAppWKWebView-Swift-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "SampleAppWKWebView-Swift-Bridging-Header.h"; sourceTree = "<group>"; };
-		3DF239D9B722289E7DA4EB4F /* Pods_SampleAppWKWebView_Swift.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SampleAppWKWebView_Swift.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		6C402830C3203E14D3CE8B20 /* Pods-SampleAppWKWebView-Swift.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SampleAppWKWebView-Swift.debug.xcconfig"; path = "Pods/Target Support Files/Pods-SampleAppWKWebView-Swift/Pods-SampleAppWKWebView-Swift.debug.xcconfig"; sourceTree = "<group>"; };
-		87938866D4801BDFB85D2304 /* Pods-SampleAppWKWebView-Swift.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SampleAppWKWebView-Swift.release.xcconfig"; path = "Pods/Target Support Files/Pods-SampleAppWKWebView-Swift/Pods-SampleAppWKWebView-Swift.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -36,7 +32,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				02744AA6DDC86F0EEC72A634 /* Pods_SampleAppWKWebView_Swift.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -48,8 +43,6 @@
 			children = (
 				033D073E21AF768D0033200E /* SampleAppWKWebView-Swift */,
 				033D073D21AF768D0033200E /* Products */,
-				75E5C6CD3F8F37D75BDD99DC /* Pods */,
-				FE2839EE2420CA65B52525AB /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -76,23 +69,6 @@
 			path = "SampleAppWKWebView-Swift";
 			sourceTree = "<group>";
 		};
-		75E5C6CD3F8F37D75BDD99DC /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				6C402830C3203E14D3CE8B20 /* Pods-SampleAppWKWebView-Swift.debug.xcconfig */,
-				87938866D4801BDFB85D2304 /* Pods-SampleAppWKWebView-Swift.release.xcconfig */,
-			);
-			name = Pods;
-			sourceTree = "<group>";
-		};
-		FE2839EE2420CA65B52525AB /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				3DF239D9B722289E7DA4EB4F /* Pods_SampleAppWKWebView_Swift.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -100,11 +76,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 033D075121AF768E0033200E /* Build configuration list for PBXNativeTarget "SampleAppWKWebView-Swift" */;
 			buildPhases = (
-				C5BEB4BD1D271B7F6E457D24 /* [CP] Check Pods Manifest.lock */,
 				033D073821AF768D0033200E /* Sources */,
 				033D073921AF768D0033200E /* Frameworks */,
 				033D073A21AF768D0033200E /* Resources */,
-				3BA0969DFD82E4BE35B3F11D /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -160,44 +134,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		3BA0969DFD82E4BE35B3F11D /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-SampleAppWKWebView-Swift/Pods-SampleAppWKWebView-Swift-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-SampleAppWKWebView-Swift/Pods-SampleAppWKWebView-Swift-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-SampleAppWKWebView-Swift/Pods-SampleAppWKWebView-Swift-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		C5BEB4BD1D271B7F6E457D24 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-SampleAppWKWebView-Swift-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		033D073821AF768D0033200E /* Sources */ = {
@@ -350,7 +286,6 @@
 		};
 		033D075221AF768E0033200E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6C402830C3203E14D3CE8B20 /* Pods-SampleAppWKWebView-Swift.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
@@ -374,7 +309,6 @@
 		};
 		033D075321AF768E0033200E /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 87938866D4801BDFB85D2304 /* Pods-SampleAppWKWebView-Swift.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;

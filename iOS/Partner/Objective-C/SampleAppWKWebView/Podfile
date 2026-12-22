@@ -1,5 +1,0 @@
-target 'SampleAppWKWebView' do
-
-  pod 'Minkasu2FA', '5.1.2'
-
-end
