@@ -4,9 +4,9 @@ android {
     namespace "com.minkasu.twofasample"
     defaultConfig {
         applicationId "com.minkasu.twofasample"
-        compileSdk 35
-        minSdkVersion 23
-        targetSdkVersion 35
+        compileSdk 36
+        minSdkVersion 24
+        targetSdkVersion 36
         versionCode 4
         versionName "4"
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
@@ -34,5 +34,5 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.1'
     implementation 'com.google.android.material:material:1.12.0'
     testImplementation 'junit:junit:4.13.2'
-    implementation 'com.minkasu:minkasu-2fa:5.1.6'
+    implementation 'com.minkasu:minkasu-2fa:5.2.0'
 }
