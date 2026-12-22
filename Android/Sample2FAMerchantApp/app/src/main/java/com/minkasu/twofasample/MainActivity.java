@@ -63,7 +63,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         Menu nav_Menu = navigationView.getMenu();
 
         //Gets the list of Operations that is available according to the state of Minkasu 2FA SDK.
-        List<Minkasu2faOperationType> operationTypes = Minkasu2faSDK.getAvailableMinkasu2faOperations(getApplicationContext());
+        List<Minkasu2faOperationType> operationTypes = Minkasu2faSDK.getAvailableMinkasu2faOperations(getActivity());
 
         /*nav_Menu.findItem(R.id.nav_change_pin).setVisible(false);
         nav_Menu.findItem(R.id.nav_enablebiometrics).setVisible(false);*/
