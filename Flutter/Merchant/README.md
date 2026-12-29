@@ -12,7 +12,7 @@ To initialize the native SDKs, two things are required: Config details and a ref
 
 Since the native WebView reference is only accessible from the platform-specific (native) layer, you will send the configuration details from Flutter to the native side via a MethodChannel. The native layer will then use those details to initialize the SDKs.
 
-For more details on the native integration process, refer to the [Android SDK](https://docs.minkasupay.com/Minkasu_2FA_SDK_Merchant_Integration_Android_v5.1.5.pdf) and [iOS SDK](https://github.com/mk-it-admin/Minkasu2FA_SampleApp/tree/iOS_v5.1.2/iOS/Merchant) documentation.
+For more details on the native integration process, refer to the [Android SDK](https://docs.minkasupay.com/Minkasu_2FA_SDK_Merchant_Integration_Android_v5.2.0.pdf) and [iOS SDK](https://github.com/mk-it-admin/Minkasu2FA_SampleApp/tree/iOS_v5.2.0/iOS/Merchant) documentation.
 
 1.  **Flutter Configurations**
 
@@ -60,7 +60,7 @@ For more details on the native integration process, refer to the [Android SDK](h
           customTheme: customTheme,
         );
         ```
-    3. Create a callback function to receive updates from `Minkasu 2FA`. Refer to the [Android](https://docs.minkasupay.com/Minkasu_2FA_SDK_Merchant_Integration_Android_v5.1.5.pdf) and [iOS](https://github.com/mk-it-admin/Minkasu2FA_SampleApp/tree/iOS_v5.1.2/iOS/Merchant) documentation for more details about the payload.
+    3. Create a callback function to receive updates from `Minkasu 2FA`. Refer to the [Android](https://docs.minkasupay.com/Minkasu_2FA_SDK_Merchant_Integration_Android_v5.2.0.pdf) and [iOS](https://github.com/mk-it-admin/Minkasu2FA_SampleApp/tree/iOS_v5.2.0/iOS/Merchant) documentation for more details about the payload.
         ```dart
         void minkasu2FACallback(dynamic minkasu2FACallbackInfo) {
             // infoType 1 indicates RESULT
@@ -98,7 +98,7 @@ For more details on the native integration process, refer to the [Android SDK](h
     
         dependencies {
             // other dependencies
-            implementation("com.minkasu:minkasu-2fa:5.1.5") // Add the Minkasu 2FA dependency here
+            implementation("com.minkasu:minkasu-2fa:5.2.0") // Add the Minkasu 2FA dependency here
         }
         ```
     2.  Add an activity declaration to your `AndroidManifest.xml` file located at `android/app/src/main`:
@@ -197,24 +197,7 @@ For more details on the native integration process, refer to the [Android SDK](h
         1. Add dependency to Package.swift into dependencies section
 
         ```swift
-        .package(url: "https://github.com/mk-it-admin/Minkasu2FA_Pod.git", .upToNextMajor(from: "5.1.2")),
-        ```
-
-        **Using Cocoapods (will be deprecated on 2 Dec, 2026)**
-        
-        1. Update the Podfile located at ios/Podfile
-
-        ```ruby
-            # Uncomment this line to define a global platform for your project
-            platform :ios, '13.0'
-            target 'Runner' do
-                use_frameworks!
-                pod 'Minkasu2FA', '5.1.2'  # Add Minkasu 2FA dependency here
-                flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
-                target 'RunnerTests' do
-                    inherit! :search_paths
-                end
-            end
+        .package(url: "https://github.com/mk-it-admin/Minkasu2FA_Pod.git", .upToNextMajor(from: "5.2.0")),
         ```
 
     3. Depending on whether your project uses Swift or Objective-C, proceed as follows:
@@ -222,7 +205,34 @@ For more details on the native integration process, refer to the [Android SDK](h
         **Swift**
         
         1. Add the `Minkasu2FAUtils.swift` file to the following directory: `ios/Runner`
-        2. Update your `AppDelegate.swift` file to include the following changes for initializing `Minkasu2FAUtils`
+        2. Add the following changes to initialize `Minkasu2FAUtils`
+
+            If your project uses UIScene life cycle, then make the changes in the `SceneDelegate.swift` file
+
+            ```swift
+            import Flutter
+            import UIKit
+
+            class SceneDelegate: FlutterSceneDelegate {
+
+                override func scene(
+                    _ scene: UIScene,
+                    willConnectTo session: UISceneSession,
+                    options connectionOptions: UIScene.ConnectionOptions
+                ) {
+                    super.scene(scene, willConnectTo: session, options: connectionOptions)
+
+                    guard let controller = window?.rootViewController as? FlutterViewController else {
+                        return
+                    }
+
+                    Minkasu2FAUtils.shared.setUpMinkasu2FAWithEngine(engine: controller.engine)
+                }
+            }
+            ```
+
+            If your project uses AppDelegate life cycle, then make the changes in the `AppDelegate.swift` file
+
             ```swift
             import Flutter
             import UIKit
@@ -247,7 +257,34 @@ For more details on the native integration process, refer to the [Android SDK](h
         **Objective-C**
         
         1. Add the `Minkasu2FAUtils.h` and `Minkasu2FAUtils.m` files to the following directory: `ios/Runner`
-        2. Update your `AppDelegate.m` file to include the following changes for initializing `Minkasu2FAUtils`
+        2. Add the following changes to initialize `Minkasu2FAUtils`
+
+            If your project uses UIScene life cycle, then make the changes in the `SceneDelegate.m` file
+
+            ```objc
+            #import "SceneDelegate.h"
+            #import "Minkasu2FAUtils.h"
+            #import <Flutter/Flutter.h>
+
+            @implementation SceneDelegate
+
+            - (void)scene:(UIScene *)scene
+            willConnectToSession:(UISceneSession *)session
+                options:(UISceneConnectionOptions *)connectionOptions {
+                [super scene:scene willConnectToSession:session options:connectionOptions];
+
+                UIViewController *root = self.window.rootViewController;
+                if ([root isKindOfClass:[FlutterViewController class]]) {
+                    FlutterViewController *controller = (FlutterViewController *)root;
+                    [[Minkasu2FAUtils sharedInstance] setUpMinkasu2FAWithEngine:controller.engine];
+                }
+            }
+
+            @end
+            ```
+
+            If your project uses AppDelegate life cycle, then make the changes in the `AppDelegate.m` file
+
             ```objc
             #import "AppDelegate.h"
             #import "GeneratedPluginRegistrant.h"
@@ -272,7 +309,7 @@ For more details on the native integration process, refer to the [Android SDK](h
 ## Google Play’s Data Safety Section
 Google Play's Data safety section provides developers with a transparent way to show users if and how they collect, share, and protect user data, before users install their app. Developers are required to tell Google Play about their app's privacy and security practices by completing a form in Play Console.
 
-Please refer the **Google Play’s Data Safety Section** of the [Android SDK](https://docs.minkasupay.com/Minkasu_2FA_SDK_Merchant_Integration_Android_v5.1.5.pdf) documentation for more details
+Please refer the **Google Play’s Data Safety Section** of the [Android SDK](https://docs.minkasupay.com/Minkasu_2FA_SDK_Merchant_Integration_Android_v5.2.0.pdf) documentation for more details
 
 ## Sample Apps
 You can refer to the sample apps in the **Sample Apps** folder to see the integration in action.
