@@ -21,7 +21,6 @@ class SceneDelegate: FlutterSceneDelegate {
             return
         }
 
-        // Use the exact call from your current AppDelegate.swift
         Minkasu2FAUtils.shared.setUpMinkasu2FAWithEngine(engine: controller.engine)
     }
 }

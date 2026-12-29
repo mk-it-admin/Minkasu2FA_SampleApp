@@ -211,7 +211,34 @@ For more details on the native integration process, refer to the [Android SDK](h
         **Swift**
         
         1. Add the `Minkasu2FAUtils.swift` file to the following directory: `ios/Runner`
-        2. Update your `AppDelegate.swift` file to include the following changes for initializing `Minkasu2FAUtils`
+        2. Add the following changes to initialize `Minkasu2FAUtils`
+
+            If your project uses UIScene life cycle, then make the changes in the `SceneDelegate.swift` file
+
+            ```swift
+            import Flutter
+            import UIKit
+
+            class SceneDelegate: FlutterSceneDelegate {
+
+                override func scene(
+                    _ scene: UIScene,
+                    willConnectTo session: UISceneSession,
+                    options connectionOptions: UIScene.ConnectionOptions
+                ) {
+                    super.scene(scene, willConnectTo: session, options: connectionOptions)
+
+                    guard let controller = window?.rootViewController as? FlutterViewController else {
+                        return
+                    }
+
+                    Minkasu2FAUtils.shared.setUpMinkasu2FAWithEngine(engine: controller.engine)
+                }
+            }
+            ```
+
+            If your project uses AppDelegate life cycle, then make the changes in the `AppDelegate.swift` file
+
             ```swift
             import Flutter
             import UIKit
@@ -236,7 +263,34 @@ For more details on the native integration process, refer to the [Android SDK](h
         **Objective-C**
         
         1. Add the `Minkasu2FAUtils.h` and `Minkasu2FAUtils.m` files to the following directory: `ios/Runner`
-        2. Update your `AppDelegate.m` file to include the following changes for initializing `Minkasu2FAUtils`
+        2. Add the following changes to initialize `Minkasu2FAUtils`
+
+            If your project uses UIScene life cycle, then make the changes in the `SceneDelegate.m` file
+
+            ```objc
+            #import "SceneDelegate.h"
+            #import "Minkasu2FAUtils.h"
+            #import <Flutter/Flutter.h>
+
+            @implementation SceneDelegate
+
+            - (void)scene:(UIScene *)scene
+            willConnectToSession:(UISceneSession *)session
+                options:(UISceneConnectionOptions *)connectionOptions {
+                [super scene:scene willConnectToSession:session options:connectionOptions];
+
+                UIViewController *root = self.window.rootViewController;
+                if ([root isKindOfClass:[FlutterViewController class]]) {
+                    FlutterViewController *controller = (FlutterViewController *)root;
+                    [[Minkasu2FAUtils sharedInstance] setUpMinkasu2FAWithEngine:controller.engine];
+                }
+            }
+
+            @end
+            ```
+
+            If your project uses AppDelegate life cycle, then make the changes in the `AppDelegate.m` file
+
             ```objc
             #import "AppDelegate.h"
             #import "GeneratedPluginRegistrant.h"
